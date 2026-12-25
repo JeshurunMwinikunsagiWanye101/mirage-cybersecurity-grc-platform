@@ -1,0 +1,15 @@
+Mirage GRC Platform — demonstration (synthetic organisation only)
+
+LOGIN analyst -> HTTP 200
+ORG #1 created (synthetic)
+ASSETS 3 registered
+CONTROLS 8 mapped to ISO/IEC 27001:2022 Annex A subset
+RISK inherent=20 (CRITICAL) residual=12 (HIGH) appetite=EXCEEDS_APPETITE :: Ransomware disrupts core banking services (synthetic scenario)
+RISK inherent=15 (HIGH) residual=6 (MEDIUM) appetite=WITHIN_APPETITE :: Personal-data exposure via excessive access rights (synthetic)
+RISK inherent=6 (MEDIUM) residual=3 (LOW) appetite=WITHIN_APPETITE :: Legacy unpatched edge service (synthetic, low residual)
+POLICIES 2 approved (synthetic)
+FINDING + EVIDENCE recorded (synthetic)
+COMPLIANCE (subset) = 68.8%
+STATS {"organisations": 1, "counts": {"assets": 3, "controls": 8, "risks": 3, "policies": 2, "audit_findings": 1, "evidence_items": 1}, "iso27001_subset_size": 12, "note": "Synthetic demonstration data; no certification or compliance guarantee."}
+REPORT written: evidence/sample-grc-report.md (1306 chars)
+DASHBOARD GET / -> HTTP 200 contains_table=True
