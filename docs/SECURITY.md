@@ -14,3 +14,9 @@
 - Sessions expire (GRC_SESSION_TTL_SECONDS, default 28800, bounded 60..604800) and are enforced on every authenticated request; legacy tokens without expiry are rejected.
 - Login throttling: GRC_LOGIN_MAX_ATTEMPTS consecutive failures (default 5) lock the account for GRC_LOGIN_LOCKOUT_SECONDS (default 300) with HTTP 429.
 
+
+Deployment scope: throttling state is per-process; run a single instance (documented lab scope). Multi-instance deployments would need a shared throttle store.
+
+
+Deployment scope: throttling state is per-process; run a single instance (documented lab scope). Multi-instance deployments would need a shared throttle store.
+
