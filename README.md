@@ -1,5 +1,7 @@
 # Mirage Cybersecurity GRC and Risk Assessment Platform
 
+[![CI](https://github.com/JeshurunMwinikunsagiWanye101/mirage-cybersecurity-grc-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/JeshurunMwinikunsagiWanye101/mirage-cybersecurity-grc-platform/actions/workflows/ci.yml)
+
 **Mirage — Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security**
 
 Status: **Complete — tested locally (see Testing)**
