@@ -39,6 +39,12 @@ python scripts/run_demo.py
 ```
 Evidence: [evidence/demo-transcript.txt](evidence/demo-transcript.txt) · [evidence/sample-grc-report.md](evidence/sample-grc-report.md)
 
+### Screenshot — GRC dashboard (synthetic organisation)
+
+![GRC dashboard — organisations table with the synthetic demonstration organisation](docs/screenshots/dashboard.png)
+
+*Genuine capture from the running application seeded with the synthetic demonstration organisation.*
+
 ## Testing
 `python -m pytest -q` — results in `evidence/test-results.txt` (regenerated at final verification).
 
