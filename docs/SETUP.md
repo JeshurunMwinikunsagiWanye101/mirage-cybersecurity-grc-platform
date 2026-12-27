@@ -18,3 +18,8 @@ Writes `evidence/demo-transcript.txt` and `evidence/sample-grc-report.md`.
 ```powershell
 python -m pytest -q
 ```
+
+## First-run credentials (audit remediation, SEC-01/SEC-02)
+
+There are no default passwords. Before starting the server, set GRC_ADMIN_PASSWORD, GRC_ANALYST_PASSWORD and GRC_VIEWER_PASSWORD in your shell environment (see .env.example for placeholders + optional GRC_SESSION_TTL_SECONDS / GRC_LOGIN_MAX_ATTEMPTS / GRC_LOGIN_LOCKOUT_SECONDS). The app fails fast with a clear message if they are missing. Sessions expire after the TTL (default 8h); repeated failed logins trigger a temporary lockout (429). Tests/demos inject isolated lab passwords explicitly via Settings(seed_passwords=...) against temporary databases only.
+
