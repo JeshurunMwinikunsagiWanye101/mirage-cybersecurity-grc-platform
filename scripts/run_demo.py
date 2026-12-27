@@ -45,6 +45,22 @@ RISKS = [
 ]
 
 
+
+import os
+
+
+def _require(condition: bool, detail: object = "demo check failed") -> None:
+    """Fail the demo loudly (works under `python -O`, unlike bare assert)."""
+    if not condition:
+        raise SystemExit(f"Demo check failed: {detail}")
+
+
+_DEMO_PASSWORDS = {
+    "admin": os.environ.get("MIRAGE_DEMO_ADMIN_PASSWORD", "MirageAdmin!2026"),
+    "analyst": os.environ.get("MIRAGE_DEMO_ANALYST_PASSWORD", "MirageAnalyst!2026"),
+    "viewer": os.environ.get("MIRAGE_DEMO_VIEWER_PASSWORD", "MirageViewer!2026"),
+}
+
 def main() -> int:
     evidence = ROOT / "evidence"
     evidence.mkdir(parents=True, exist_ok=True)
@@ -59,15 +75,15 @@ def main() -> int:
         fastapi_app = create_app(settings)
         client = TestClient(fastapi_app)
         login = client.post("/api/auth/login", json={"username": "analyst",
-                                                     "password": "MirageAnalyst!2026"})
-        assert login.status_code == 200, login.text
+                                                     "password": _DEMO_PASSWORDS["analyst"]})
+        _require(login.status_code == 200, login.text)
         headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
         log("LOGIN analyst -> HTTP 200")
 
         org = client.post("/api/organisations", headers=headers, json={
             "name": "SYNTHETIC DEMO — Example Financial Services Ltd",
             "sector": "Financial services (fabricated training organisation)"})
-        assert org.status_code == 201, org.text
+        _require(org.status_code == 201, org.text)
         org_id = org.json()["id"]
         log(f"ORG #{org_id} created (synthetic)")
 
@@ -75,19 +91,19 @@ def main() -> int:
                                   ("Legacy edge service", 2)):
             r = client.post(f"/api/organisations/{org_id}/assets", headers=headers,
                             json={"name": name, "owner": "platform-team", "criticality": criticality})
-            assert r.status_code == 201, r.text
+            _require(r.status_code == 201, r.text)
         log("ASSETS 3 registered")
 
         for iso_id, status in CONTROLS:
             r = client.post(f"/api/organisations/{org_id}/controls", headers=headers,
                             json={"iso_id": iso_id, "status": status,
                                   "evidence_ref": "synthetic-evidence-ref"})
-            assert r.status_code == 201, r.text
+            _require(r.status_code == 201, r.text)
         log(f"CONTROLS {len(CONTROLS)} mapped to ISO/IEC 27001:2022 Annex A subset")
 
         for risk in RISKS:
             r = client.post(f"/api/organisations/{org_id}/risks", headers=headers, json=risk)
-            assert r.status_code == 201, r.text
+            _require(r.status_code == 201, r.text)
             body = r.json()
             log(f"RISK inherent={body['inherent_score']} ({body['inherent_band']}) "
                 f"residual={body['residual_score']} ({body['residual_band']}) "
@@ -98,18 +114,18 @@ def main() -> int:
             r = client.post(f"/api/organisations/{org_id}/policies", headers=headers,
                             json={"title": title, "version": "2.0", "status": status,
                                   "review_date": "2027-01-31"})
-            assert r.status_code == 201, r.text
+            _require(r.status_code == 201, r.text)
         log("POLICIES 2 approved (synthetic)")
 
         r = client.post(f"/api/organisations/{org_id}/findings", headers=headers, json={
             "title": "Quarterly access recertification overdue (synthetic finding)",
             "severity": "HIGH", "due_date": "2027-03-31",
             "remediation": "Complete recertification and evidence pack."})
-        assert r.status_code == 201, r.text
+        _require(r.status_code == 201, r.text)
         r = client.post(f"/api/organisations/{org_id}/evidence", headers=headers, json={
             "title": "Synthetic evidence pack — access review", "reference": "EV-DEMO-001",
             "source": "fabricated training record"})
-        assert r.status_code == 201, r.text
+        _require(r.status_code == 201, r.text)
         log("FINDING + EVIDENCE recorded (synthetic)")
 
         detail = client.get(f"/api/organisations/{org_id}", headers=headers).json()
@@ -118,7 +134,7 @@ def main() -> int:
         log(f"STATS {json.dumps(stats.json())}")
 
         report = client.get(f"/api/organisations/{org_id}/report", headers=headers)
-        assert report.status_code == 200
+        _require(report.status_code == 200, "demo check failed")
         (evidence / "sample-grc-report.md").write_text(report.text, encoding="utf-8")
         log(f"REPORT written: evidence/sample-grc-report.md ({len(report.text)} chars)")
 
